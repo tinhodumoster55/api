@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: api-iptv-social-prime
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: OWNER_USER
+        value: dono
+      - key: OWNER_PASS
+        generateValue: true
+      - key: API_KEY
+        generateValue: true
