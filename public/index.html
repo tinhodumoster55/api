@@ -1,23 +1,36 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel IPTV SOCIAL PRIME</title>
-<style>body{font-family:system-ui;background:#0b0912;color:#fff;margin:0;padding:16px}h1{color:#38bdf8}input,select,button{padding:12px;border-radius:10px;border:1px solid #333;background:#17132a;color:#fff;margin:4px 0;width:100%;box-sizing:border-box}button{background:#2563eb;font-weight:700}.card{background:#14102a;border:1px solid #2b2450;border-radius:14px;padding:14px;margin:12px 0}.row{display:flex;gap:8px}.row>*{flex:1}.item{border-top:1px solid #2b2450;padding:10px 0}small{color:#aaa}</style></head><body>
-<h1>📺 Painel IPTV SOCIAL PRIME</h1>
-<div class="card" id="login"><h3>Login do dono</h3><input id="u" placeholder="Usuário"><input id="s" type="password" placeholder="Senha"><button onclick="login()">Entrar</button><small>Usuário/senha ficam nas variáveis do Render (OWNER_USER / OWNER_PASS).</small></div>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Painel IPTV SOCIAL PRIME BR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system;background:radial-gradient(900px 500px at 20% -10%,#7c3aed55,transparent),radial-gradient(800px 500px at 90% 0,#db277755,transparent),#070512;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 40px}
+.wrap{max-width:980px;margin:auto}.top{display:flex;align-items:center;gap:14px;margin:10px 0 20px}.logo{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#2563eb,#9333ea,#db2777);box-shadow:0 0 32px #9333ea88;border:2px solid #ffffff55}
+h1{margin:0;font-size:28px;line-height:1.05}h1 span{background:linear-gradient(90deg,#38bdf8,#c084fc,#f472b6);-webkit-background-clip:text;color:transparent}.sub{color:#c4b5fd;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#1b1238ee,#100a26ee);border:1px solid #7c3aed66;border-radius:22px;padding:20px;box-shadow:0 18px 50px #0009}
+h2{margin:0 0 14px;font-size:21px}input{width:100%;padding:15px;border-radius:14px;border:1px solid #4c1d95;background:#0b0720;color:#fff;margin:6px 0;font-size:16px;outline:none}input:focus{border-color:#e879f9;box-shadow:0 0 0 3px #d946ef33}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#2563eb,#9333ea,#db2777);color:#fff;font-weight:800;font-size:16px;margin-top:10px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{background:#160f30;border:1px solid #6d28d955;border-radius:18px;padding:16px;text-align:center}.stat b{font-size:28px;display:block}.stat small{color:#c4b5fd}
+.item{border:1px solid #4c1d95;background:#0d0822;border-radius:16px;padding:14px;margin-top:12px;word-break:break-all}.row{display:flex;gap:8px}.row button{padding:11px;font-size:14px}.del{background:#7f1d1d}.ok{color:#4ade80;font-weight:700}.bad{color:#f87171;font-weight:700}small{color:#b8a9d9}.login{max-width:430px;margin:8vh auto}
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo">👑</div><div><h1>📺 Painel IPTV<br><span>SOCIAL PRIME BR</span></h1><div class="sub">Canais, clientes e créditos num lugar só</div></div></div>
+<div class="card login" id="login"><h2>🔐 Login do dono</h2><input id="u" placeholder="Usuário"><input id="s" type="password" placeholder="Senha"><button onclick="login()">Entrar no painel</button></div>
 <div id="app" style="display:none">
-<div class="card"><h3>➕ Canal</h3><input id="cn" placeholder="Nome do canal"><input id="cc" placeholder="Categoria (Filmes, Esporte...)"><input id="cu" placeholder="URL do stream"><input id="cl" placeholder="Logo (opcional)"><button onclick="addCanal()">Cadastrar canal</button><div id="canais"></div></div>
-<div class="card"><h3>👤 Cliente</h3><input id="pn" placeholder="Nome"><input id="pw" placeholder="WhatsApp"><input id="pc" type="number" placeholder="Créditos iniciais"><button onclick="addCliente()">Cadastrar cliente</button><div id="clientes"></div></div>
-<div class="card"><h3>🔌 API</h3><small>Documentação em <b>/api/docs</b> · Playlist do cliente: <b>/playlist/TOKEN.m3u</b></small></div>
+<div class="stats"><div class="stat"><b id="sc">0</b><small>Canais</small></div><div class="stat"><b id="sp">0</b><small>Clientes</small></div><div class="stat"><b id="sa">0</b><small>Ativos</small></div></div>
+<div class="grid">
+<div class="card"><h2>➕ Cadastrar canal</h2><input id="cn" placeholder="Nome do canal"><input id="cc" placeholder="Categoria (Filmes, Esporte...)"><input id="cu" placeholder="URL do stream"><input id="cl" placeholder="Logo (opcional)"><button onclick="addCanal()">Cadastrar canal</button><div id="canais"></div></div>
+<div class="card"><h2>👤 Cadastrar cliente</h2><input id="pn" placeholder="Nome do cliente"><input id="pw" placeholder="WhatsApp"><input id="pc" type="number" placeholder="Créditos iniciais"><button onclick="addCliente()">Cadastrar cliente</button><div id="clientes"></div></div>
 </div>
+<div class="card" style="margin-top:16px"><h2>🔌 API</h2><small>Documentação: <b>/api/docs</b><br>Playlist do cliente: <b>/playlist/TOKEN.m3u</b></small></div>
+</div></div>
 <script>
 let T=localStorage.t||'';const H=()=>({'Content-Type':'application/json',Authorization:'Bearer '+T});
 async function api(m,p,b){const r=await fetch(p,{method:m,headers:H(),body:b?JSON.stringify(b):undefined});return r.json()}
-async function login(){const r=await api('POST','/api/login',{usuario:u.value,senha:s.value});if(r.token){T=r.token;localStorage.t=T;show()}else alert('Login inválido')}
-function show(){loginEl.style.display='none';app.style.display='block';load()}
+async function login(){const r=await api('POST','/api/login',{usuario:u.value,senha:s.value});if(r.token){T=r.token;localStorage.t=T;show()}else alert('Usuário ou senha inválidos')}
 const loginEl=document.getElementById('login');
-async function load(){const cs=await api('GET','/api/canais');canais.innerHTML=cs.map(c=>`<div class="item"><b>${c.nome}</b> <small>${c.categoria||''}</small><br><small>${c.url}</small><div class="row"><button onclick="del('canais',${c.id})">Apagar</button></div></div>`).join('')||'<small>Nenhum canal</small>';
-const ps=await api('GET','/api/clientes');clientes.innerHTML=ps.map(c=>`<div class="item"><b>${c.nome}</b> ${c.ativo?'✅ ativo':'🔒 vencido'}<br><small>Créditos: ${c.creditos} · Vence: ${c.vencimento||'-'} · Playlist: /playlist/${c.token}.m3u</small><div class="row"><button onclick="credito(${c.id})">+ Crédito</button><button onclick="ativar(${c.id})">Ativar 1 mês</button><button onclick="del('clientes',${c.id})">Apagar</button></div></div>`).join('')||'<small>Nenhum cliente</small>'}
-async function addCanal(){await api('POST','/api/canais',{nome:cn.value,categoria:cc.value,url:cu.value,logo:cl.value});load()}
-async function addCliente(){await api('POST','/api/clientes',{nome:pn.value,whatsapp:pw.value,creditos:+pc.value||0});load()}
-async function del(r,id){if(confirm('Apagar?')){await api('DELETE','/api/'+r+'/'+id);load()}}
+function show(){loginEl.style.display='none';app.style.display='block';load()}
+async function load(){const cs=await api('GET','/api/canais');sc.textContent=cs.length;canais.innerHTML=cs.map(c=>`<div class="item"><b>${c.nome}</b> <small>${c.categoria||''}</small><br><small>${c.url}</small><button class="del" onclick="del('canais',${c.id})">Apagar canal</button></div>`).join('')||'<small>Nenhum canal ainda</small>';
+const ps=await api('GET','/api/clientes');sp.textContent=ps.length;sa.textContent=ps.filter(c=>c.ativo).length;clientes.innerHTML=ps.map(c=>`<div class="item"><b>${c.nome}</b> <span class="${c.ativo?'ok':'bad'}">${c.ativo?'✅ ativo':'🔒 vencido'}</span><br><small>Créditos: ${c.creditos} · Vence: ${c.vencimento||'-'}<br>Playlist: /playlist/${c.token}.m3u</small><div class="row"><button onclick="credito(${c.id})">+ Crédito</button><button onclick="ativar(${c.id})">Ativar 1 mês</button></div><button class="del" onclick="del('clientes',${c.id})">Apagar cliente</button></div>`).join('')||'<small>Nenhum cliente ainda</small>'}
+async function addCanal(){await api('POST','/api/canais',{nome:cn.value,categoria:cc.value,url:cu.value,logo:cl.value});cn.value=cc.value=cu.value=cl.value='';load()}
+async function addCliente(){await api('POST','/api/clientes',{nome:pn.value,whatsapp:pw.value,creditos:+pc.value||0});pn.value=pw.value=pc.value='';load()}
+async function del(r,id){if(confirm('Apagar mesmo?')){await api('DELETE','/api/'+r+'/'+id);load()}}
 async function credito(id){const q=prompt('Quantos créditos colocar?','1');if(q){await api('POST',`/api/clientes/${id}/credito`,{creditos:+q});load()}}
 async function ativar(id){const r=await api('POST',`/api/clientes/${id}/ativar`,{plano_id:1});alert(r.erro||('Ativado até '+r.vencimento));load()}
 if(T)show();
